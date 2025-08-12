@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>영어 수업 안내서</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* 기본 스타일: 모바일 우선 */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 50%, #f5faff 100%);
+            font-family: 'Noto Sans KR', sans-serif;
+            -webkit-print-color-adjust: exact;
+            color-adjust: exact;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fcff 100%);
+            padding: 16px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        
+        .teacher-label {
+            display: block;
+            background: linear-gradient(135deg, #1e7bff 0%, #4a9eff 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 auto 20px auto;
+            text-align: center;
+            width: fit-content;
+            box-shadow: 0 3px 15px rgba(30, 123, 255, 0.4);
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #1d4ed8;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            padding: 12px;
+            background: linear-gradient(135deg, #f0f8ff 0%, #dbeafe 100%);
+            border-radius: 8px;
+            border: 2px dashed #4a9eff;
+        }
+        
+        .floating-text {
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+            background: linear-gradient(45deg, #1e7bff, #4a9eff, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+        
+        .floating-text:nth-child(1) { animation-delay: 0s; }
+        .floating-text:nth-child(2) { animation-delay: 0.3s; }
+        .floating-text:nth-child(3) { animation-delay: 0.6s; }
+        .floating-text:nth-child(4) { animation-delay: 0.9s; }
+        .floating-text:nth-child(5) { animation-delay: 1.2s; }
+        .floating-text:nth-child(6) { animation-delay: 1.5s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-6px) rotate(1deg); }
+            50% { transform: translateY(-12px) rotate(-1deg); }
+            75% { transform: translateY(-6px) rotate(0.5deg); }
+        }
+        
+        .sparkle {
+            display: inline-block;
+            color: #FFD700;
+            animation: sparkle 2s ease-in-out infinite;
+            margin: 0 4px;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+        
+        h1 {
+            color: #1d4ed8;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.3;
+            background: linear-gradient(135deg, #1e7bff 0%, #4a9eff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding: 16px 0;
+            border: 2px solid #4a9eff;
+            border-radius: 12px;
+            background-color: rgba(240, 248, 255, 0.6);
+        }
+        
+        h2 {
+            color: #1d4ed8;
+            border-bottom: 2px solid #4a9eff;
+            padding-bottom: 8px;
+            font-size: 18px;
+            margin-top: 30px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        /* 중요 공지 박스들 */
+        .important-notice {
+            background: linear-gradient(135deg, #f0f8ff 0%, #dbeafe 100%);
+            border: 2px dashed #4a9eff;
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(30, 123, 255, 0.2);
+        }
+        
+        .important-notice h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #1d4ed8;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #f0f8ff 0%, #f0f9ff 100%);
+            border: 2px solid #4a9eff;
+            padding: 16px;
+            margin: 16px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(74, 158, 255, 0.2);
+            text-align: center;
+        }
+        
+        .notice-box {
+            background: linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%);
+            border: 2px solid #2563eb;
+            padding: 16px;
+            margin: 16px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(37, 99, 235, 0.2);
+            text-align: center;
+        }
+        
+        .time-box {
+            background: linear-gradient(135deg, #f0f8ff 0%, #dbeafe 100%);
+            border: 2px solid #6366f1;
+            color: #1d4ed8;
+            padding: 16px;
+            margin: 16px 0;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 3px 15px rgba(99, 102, 241, 0.25);
+        }
+
+        /* 학습 과정 카드들 */
+        .process-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin: 16px 0;
+        }
+        
+        .process-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-left: 4px solid #2563eb;
+            padding: 16px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(37, 99, 235, 0.15);
+            font-size: 13px;
+            line-height: 1.6;
+            text-align: left;
+            border: 1px solid #93c5fd;
+        }
+        
+        .process-card .title-row {
+            text-align: left;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .process-card .step-number {
+            color: #2563eb;
+            font-size: 16px;
+            font-weight: 600;
+            margin-right: 6px;
+            vertical-align: middle;
+            display: inline;
+        }
+        
+        .process-card strong {
+            display: inline;
+            vertical-align: middle;
+            color: #2563eb;
+            font-weight: 600;
+        }
+        
+        .process-card p {
+            text-align: left;
+            margin: 6px 0;
+        }
+
+        /* 리스트 스타일 */
+        ul, ol {
+            margin: 12px 0;
+            padding-left: 16px;
+            text-align: left;
+            display: inline-block;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+        
+        li strong {
+            color: #1d4ed8;
+        }
+
+        /* 강조 텍스트 */
+        .highlight-text {
+            background: linear-gradient(135deg, #f0f8ff 0%, #dbeafe 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #1d4ed8;
+            border: 1px solid #4a9eff;
+        }
+
+        /* 숙제량 카드 */
+        .homework-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f0f8ff 100%);
+            border: 2px solid #4a9eff;
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(74, 158, 255, 0.15);
+            text-align: center;
+        }
+
+        .homework-card h3 {
+            color: #1d4ed8;
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .homework-card p {
+            font-size: 13px;
+            margin: 6px 0;
+        }
+
+        /* 수업 흐름 카드 */
+        .flow-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .flow-card {
+            background: linear-gradient(135deg, #f0f8ff 0%, #dbeafe 100%);
+            border: 2px solid #6366f1;
+            padding: 16px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(99, 102, 241, 0.15);
+            text-align: center;
+        }
+
+        .flow-card .step-title {
+            background: linear-gradient(135deg, #1e7bff 0%, #4a9eff 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 8px rgba(30, 123, 255, 0.4);
+        }
+
+        .flow-card h3 {
+            margin: 8px 0;
+            font-size: 14px;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+
+        .flow-card p {
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 4px 0;
+        }
+
+        /* 마지막 서명 */
+        .signature {
+            text-align: center;
+            font-style: italic;
+            color: #1d4ed8;
+            margin-top: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            background: linear-gradient(135deg, #1e7bff 0%, #4a9eff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* 태블릿 및 데스크탑용 스타일 (768px 이상) */
+        @media (min-width: 768px) {
+            body {
+                padding: 16px;
+                font-size: 15px;
+            }
+            .container {
+                padding: 24px 32px;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            }
+            h1 {
+                font-size: 26px;
+            }
+            .subtitle {
+                font-size: 16px;
+                padding: 16px;
+            }
+            .process-grid, .flow-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+            p {
+                font-size: 14px;
+            }
+            .process-card, .homework-card, .flow-card {
+                font-size: 14px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .process-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="teacher-label">대치프라임 채원T</div>
+        
+        <div class="subtitle">
+            <span class="sparkle">✨</span>
+            <span class="floating-text">체계적이고</span> 
+            <span class="floating-text">재미있는</span>
+            <span class="floating-text">영어</span> 
+            <span class="floating-text">수업</span>
+            <span class="floating-text">안내!</span>
+            <span class="sparkle">🌟</span>
+        </div>
+        <h1>📚 영어 수업 안내서 📚</h1>
+
+        <div class="important-notice">
+            <h3>📌 영어 수업 핵심 포인트</h3>
+            <p style="color: #64748b; margin: 0; text-align: center;">
+                <strong style="color: #1d4ed8;">매일매일 꾸준한 숙제!</strong><br>
+                <span style="background: linear-gradient(135deg, #1e7bff 0%, #4a9eff 100%); color: white; padding: 2px 6px; border-radius: 4px; font-weight: 600;">체계적인 학습</span>으로<br>
+                영어 실력 쑥쑥 향상시켜보아요! 🎯
+            </p>
+        </div>
+
+        <h2>📖 영어 숙제량 안내</h2>
+        
+        <div class="time-box">
+            📅 월화 2일 분량 / 수목 4일 분량 📅
+        </div>
+
+        <div class="process-grid">
+            <div class="homework-card">
+                <h3>📚 독해 숙제</h3>
+                <p><strong>본책:</strong> 단어 뜻 · 발음 · 문제 풀기 · 근거 표시</p>
+                <p><strong>워크북:</strong> 주동 표시 · 한글 해석 · 문제 풀기 · 채점</p>
+            </div>
+            
+            <div class="homework-card">
+                <h3>📝 구문 숙제</h3>
+                <p><strong>본책:</strong> 문장 성분 표시 · 해석</p>
+                <p><strong>워크북:</strong> 정확한 해석 · 구문 개념지</p>
+            </div>
+            
+            <div class="homework-card">
+                <h3>📋 문법 숙제</h3>
+                <p><strong>본책·워크북:</strong> 문제 풀기 · 근거 표시 · 채점 · 오답 정리</p>
+                <p><strong>추가:</strong> 문법 개념지</p>
+            </div>
+        </div>
+
+        <h2>📊 영어 수업 흐름</h2>
+
+        <div class="flow-grid">
+            <div class="flow-card">
+                <div class="step-title">1단계</div>
+                <h3>📋 숙제 검사</h3>
+                <p>본수업</p>
+            </div>
+            
+            <div class="flow-card">
+                <div class="step-title">2단계</div>
+                <h3>📚 독해·구문</h3>
+                <p>본수업</p>
+            </div>
+            
+            <div class="flow-card">
+                <div class="step-title">3단계</div>
+                <h3>📝 문법</h3>
+                <p>본수업</p>
+            </div>
+            
+            <div class="flow-card">
+                <div class="step-title">4단계</div>
+                <h3>📖 단어 시험</h3>
+                <p>튜터링 · 50분 준수<br>
+                (8:20 수업은 수업 전 튜터링)</p>
+            </div>
+            
+            <div class="flow-card">
+                <div class="step-title">5단계</div>
+                <h3>🏠 자기 주도 학습</h3>
+                <p>가정 내 · 듣기 포함<br>
+                → 다음날 밤 12시까지<br>
+                단톡 숙제 인증</p>
+            </div>
+        </div>
+
+        <div class="notice-box">
+            <p><strong>💡 참고:</strong> 각 반의 수업 흐름은 매 수업 현장에 따라 유연하게 변경될 수 있습니다.</p>
+        </div>
+
+        <h2>📋 영어 수업 기본 규칙</h2>
+
+        <div class="process-grid">
+            <div class="process-card">
+                <div class="title-row">
+                    <span class="step-number">📏</span>
+                    <strong>도장 시스템</strong>
+                </div>
+                <p>매 숙제 검사 시:<br>
+                <span class="highlight-text">날짜 도장</span> (GOOD) · 
+                <span class="highlight-text">기타 도장</span> (미흡·안함)</p>
+            </div>
+            
+            <div class="process-card">
+                <div class="title-row">
+                    <span class="step-number">📊</span>
+                    <strong>일일 평가표</strong>
+                </div>
+                <p>출결 · 숙제 · 참여도 · 숙제 인증<br>
+                → 매달 학습 보고서 학부모님 발송</p>
+            </div>
+            
+            <div class="process-card">
+                <div class="title-row">
+                    <span class="step-number">🖊️</span>
+                    <strong>필기 도구 구분</strong>
+                </div>
+                <p>수업 시간: <span class="highlight-text">색깔펜</span><br>
+                숙제: <span class="highlight-text">연필</span></p>
+            </div>
+            
+            <div class="process-card">
+                <div class="title-row">
+                    <span class="step-number">💤</span>
+                    <strong>졸음 해결법</strong>
+                </div>
+                <p>세수 · 물 마시기 · 박하사탕<br>
+                <span class="highlight-text">개인 사유 사전 고지</span></p>
+            </div>
+            
+            <div class="process-card">
+                <div class="title-row">
+                    <span class="step-number">📱</span>
+                    <strong>숙제 인증</strong>
+                </div>
+                <p><span class="highlight-text">다음날 밤 12시까지</span> 단톡 숙제 인증 필수</p>
+            </div>
+            
+            <div class="process-card">
+                <div class="title-row">
+                    <span class="step-number">✅</span>
+                    <strong>근거 표시 & 오답 정리</strong>
+                </div>
+                <p>독해 · 구문 · 문법 수업 · 주간 테스트<br>
+                <span class="highlight-text">채원T표 근거 표시 · 오답 정리 필수</span></p>
+            </div>
+        </div>
+
+        <div class="important-notice">
+            <h3>💙 채원T의 응원 메시지</h3>
+            <p style="color: #64748b; margin: 0; text-align: center;">
+                <strong style="color: #1d4ed8;">체계적인 학습 계획</strong>으로<br>
+                여러분의 <strong style="color: #1d4ed8;">영어 실력 향상</strong>을 도와드리겠습니다! 🌟<br>
+                매일 조금씩, <strong style="color: #1d4ed8;">꾸준히</strong> 함께 해보아요! 💪
+            </p>
+        </div>
+
+        <div class="signature">
+            대치프라임 채원T
+        </div>
+
+    </div>
+
+</body>
+</html>
